@@ -1,0 +1,11 @@
+services:
+  - type: worker
+    name: forex-signal-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: DISCORD_WEBHOOK_URL
+        sync: false
+      - key: TWELVEDATA_API_KEY
+        sync: false
